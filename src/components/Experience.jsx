@@ -5,11 +5,6 @@ import * as THREE from 'three';
 import * as random from 'maath/random/dist/maath-random.esm';
 import { easing } from 'maath';
 import { Phone, Mail, Database } from 'lucide-react';
-// ... (imports remain the same, just adding Database)
-
-// ...
-
-
 
 export default function Experience({ activeFeature, setActiveFeature }) {
   const controlsRef = useRef();
@@ -83,12 +78,10 @@ function SceneContent({ activeFeature, setActiveFeature, controlsRef }) {
     };
   }, [gl, activeFeature]);
 
-  // Handle interacting state via OrbitControls events (still needed for damping logic?)
-  // Actually manual drag replaces this, so we can simplify isInteracting logic
   useEffect(() => {
     const controls = controlsRef.current;
     if (!controls) return;
-    const start = () => setIsInteracting(true); // Kept for compatibility
+    const start = () => setIsInteracting(true);
     const end = () => setIsInteracting(false);
     controls.addEventListener('start', start);
     controls.addEventListener('end', end);
@@ -108,7 +101,6 @@ function SceneContent({ activeFeature, setActiveFeature, controlsRef }) {
     if (!satellitesRef.current) return;
 
     if (activeFeature) {
-      // ACTIVE STATE: Move Active Module to LEFT Side (Math.PI)
       const targetScreenAngle = Math.PI;
       const targetRotation = targetScreenAngle - moduleAngles[activeFeature];
 
@@ -125,32 +117,28 @@ function SceneContent({ activeFeature, setActiveFeature, controlsRef }) {
       easing.damp(satellitesRef.current.rotation, 'y', finalTarget, 0.4, delta);
 
     } else if (!isInteracting && !hoveredModule && !isDragging.current) {
-      // IDLE STATE: Constant Rotation
       satellitesRef.current.rotation.y += delta * 0.5;
     }
   });
 
   const radius = 2.5;
 
-  // Helper to determine material opacity based on active state
   const getOpacity = (id) => {
-    if (!activeFeature) return 0.8; // Idle state opacity
-    return activeFeature === id ? 1.0 : 0.1; // Active vs Ghost opacity
+    if (!activeFeature) return 0.8;
+    return activeFeature === id ? 1.0 : 0.1;
   };
 
   return (
     <group ref={groupRef} position={[-2.0, 0, 0]} scale={0.85}>
       <ParticleCore active={activeFeature === null} />
 
-      {/* Background Click Catcher */}
       <mesh
         position={[0, 0, -10]}
         scale={[100, 100, 1]}
         onClick={(e) => {
-          // Only deselect if we haven't dragged (simple check provided by R3F mostly, but let's be safe)
           setActiveFeature(null);
         }}
-        onPointerOver={() => null} // Prevent cursor change? defaults to auto.
+        onPointerOver={() => null}
       >
         <planeGeometry />
         <meshBasicMaterial transparent opacity={0} depthWrite={false} />
@@ -170,7 +158,6 @@ function SceneContent({ activeFeature, setActiveFeature, controlsRef }) {
           setHovered={setHoveredModule}
         >
           <group scale={0.5}>
-            {/* Green glowing background for icon */}
             <mesh>
               <sphereGeometry args={[0.5, 32, 32]} />
               <meshStandardMaterial
@@ -209,7 +196,6 @@ function SceneContent({ activeFeature, setActiveFeature, controlsRef }) {
           setHovered={setHoveredModule}
         >
           <group scale={0.5}>
-            {/* Blue glowing background for icon */}
             <mesh>
               <sphereGeometry args={[0.5, 32, 32]} />
               <meshStandardMaterial
@@ -257,7 +243,7 @@ function SceneContent({ activeFeature, setActiveFeature, controlsRef }) {
                   distort={0.4}
                   roughness={0.2}
                   transparent
-                  opacity={getOpacity('data')} // Fades out when inactive
+                  opacity={getOpacity('data')}
                 />
               </mesh>
             ))}
@@ -284,22 +270,19 @@ function FeatureModule({ id, position, color, label, subLabel, active, anyActive
     let targetScale = 1;
 
     if (active) {
-      // ACTIVE STATE: Big and Centered
       targetY = 0;
       targetScale = 1.5;
       groupRef.current.rotation.y += delta * 0.5;
 
     } else if (anyActive) {
-      // GHOST STATE: Tiny and Faded
       targetY = Math.sin(t + position[0]) * 0.2;
-      targetScale = 0.25; // Shrink significantly
+      targetScale = 0.25;
       easing.damp(groupRef.current.rotation, 'y', 0, 0.2, delta);
 
     } else {
-      // IDLE STATE: Normal size
       targetY = Math.sin(t * 2 + position[0]) * 0.15;
       targetScale = internalHover ? 1.2 : 1;
-      groupRef.current.rotation.y += delta * 0.5; // Enable local Y rotation
+      groupRef.current.rotation.y += delta * 0.5;
     }
 
     easing.damp3(groupRef.current.scale, [targetScale, targetScale, targetScale], 0.3, delta);
@@ -311,7 +294,7 @@ function FeatureModule({ id, position, color, label, subLabel, active, anyActive
       <Line
         points={connectionPoints}
         color={color}
-        opacity={active ? 0.5 : anyActive ? 0.0 : 0.15} // Hide line completely if inactive
+        opacity={active ? 0.5 : anyActive ? 0.0 : 0.15}
         transparent
         lineWidth={active ? 2 : 1}
         position={position}
@@ -335,7 +318,6 @@ function FeatureModule({ id, position, color, label, subLabel, active, anyActive
       >
         {children}
 
-        {/* Glow Halo - Fades completely when inactive */}
         <mesh scale={2}>
           <sphereGeometry args={[0.3, 32, 32]} />
           <meshBasicMaterial
@@ -350,9 +332,8 @@ function FeatureModule({ id, position, color, label, subLabel, active, anyActive
           <meshBasicMaterial color={color} side={THREE.DoubleSide} transparent opacity={0.5} />
         </mesh>
 
-        {/* HTML Label - Hidden if another module is active */}
         <Html
-          distanceFactor={8} // Visual size factor
+          distanceFactor={8}
           position={[0, -0.6, 0]}
           style={{
             pointerEvents: 'none',
@@ -368,13 +349,13 @@ function FeatureModule({ id, position, color, label, subLabel, active, anyActive
             <div style={{
               background: 'rgba(10, 10, 10, 0.8)',
               backdropFilter: 'blur(8px)',
-              padding: '6px 12px', // Smaller padding
+              padding: '6px 12px',
               borderRadius: '4px',
               borderLeft: `3px solid ${color}`,
               boxShadow: `0 4px 20px -5px ${color}40`,
               display: 'flex',
               flexDirection: 'column',
-              minWidth: '90px' // Smaller width
+              minWidth: '90px'
             }}>
               <span style={{ color: '#fff', fontSize: '10px', fontWeight: '700', textTransform: 'uppercase' }}>
                 {label}

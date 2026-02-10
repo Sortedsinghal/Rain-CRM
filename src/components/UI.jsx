@@ -31,12 +31,17 @@ export default function UI({ activeFeature }) {
       zIndex: 10, pointerEvents: 'none',
       display: 'flex',
       alignItems: 'center',
-      justifyContent: 'flex-end', // Force text to the right
+      justifyContent: 'flex-end',
       paddingRight: '6%',
-      background: 'linear-gradient(270deg, #000 0%, rgba(0,0,0,0) 80%)' // Fade background from right to left
     }}>
+      <div style={{
+        position: 'absolute',
+        top: 0, right: 0,
+        width: '50%', height: '100%',
+        background: 'linear-gradient(270deg, #000 0%, rgba(0,0,0,0) 100%)',
+        zIndex: -1
+      }} />
 
-      {/* HEADER */}
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -46,7 +51,6 @@ export default function UI({ activeFeature }) {
         <h3 style={{ fontWeight: 800, letterSpacing: '-0.05em', fontSize: '1.5rem', color: 'white' }}>RAIN CRM</h3>
       </motion.div>
 
-      {/* HERO TEXT */}
       <section style={{ maxWidth: '450px', pointerEvents: 'auto' }}>
         <AnimatePresence mode="wait">
           <motion.div
