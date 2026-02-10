@@ -2,9 +2,6 @@
 
 A next-generation CRM landing page featuring a fully interactive 3D experience built with **React**, **Three.js**, and **React Three Fiber**.
 
-![Preview](https://github.com/Sortedsinghal/Rain-CRM/assets/placeholder/preview.png)
-*(Note: Replace with an actual screenshot)*
-
 ## 🚀 Features
 
 - **Interactive 3D Orbit System**: 
@@ -61,6 +58,3 @@ A next-generation CRM landing page featuring a fully interactive 3D experience b
 - `src/components/UI.jsx`: 2D overlay interface that reacts to the 3D state.
 - `src/App.jsx`: Canvas setup, lights, and post-processing effects.
 
-## 📄 License
-
-MIT
