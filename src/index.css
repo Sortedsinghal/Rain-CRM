@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  background: #000000; /* Pure Black for OLED depth */
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden; /* Prevents scrollbars */
+}
+
+/* The "SaaS Gradient" for text */
+.text-gradient {
+  background: linear-gradient(to right, #ffffff 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+button {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px -10px rgba(167, 139, 250, 0.5);
+}
